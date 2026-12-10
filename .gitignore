@@ -1,0 +1,9 @@
+# 압축본
+*.zip
+
+# Python 캐시
+__pycache__/
+
+# soak 원본 데이터 (summary.md만 공개)
+f429_repro/soak/mem.csv
+f429_repro/soak/run_info.txt

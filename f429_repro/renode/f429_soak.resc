@@ -1,0 +1,46 @@
+:name: STM32F429 JSON soak test
+:description: 창 없이 가상 시간 24시간 실행, USART1 출력을 파일로 저장 (tools/soak.sh에서 호출)
+
+using sysbus
+$name?="f429"
+$bin?=@$ORIGIN/../build/mode4/f429_repro.elf
+$uartlog?=@$ORIGIN/../soak/uart.log
+$renodelog?=@$ORIGIN/../soak/renode.log
+mach create $name
+machine LoadPlatformDescription @platforms/cpus/stm32f429.repl
+
+# USART1 출력을 파일로 (true = 바로 flush: 중간에 죽어도 그때까지 기록이 남음)
+usart1 CreateFileBackend $uartlog true
+
+# Renode 경고(미매핑 주소 접근 등)를 파일로
+logLevel 1
+logFile $renodelog
+
+sysbus LoadELF $bin
+
+# 가상 시간 24시간 = 1시간씩 24번 (진행 상황을 콘솔에서 보기 쉽고, "24:00:00" 파싱 문제를 피함)
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+emulation RunFor "01:00:00"
+quit
